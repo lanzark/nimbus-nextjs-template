@@ -1,4 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@lanzark/nimbus-ui/styles.css";
+@import "@lanzark/nimbus-theme/theme.css";
+
+/*
+ * The organization's brand goes here, and nowhere else: the block that nimbus://design-guide gives
+ * (--primary, --primary-foreground…). Without it the app is ink and white.
+ */

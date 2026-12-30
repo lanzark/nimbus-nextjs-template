@@ -34,12 +34,18 @@ This is a real product surface, not a scaffold — leave it looking deliberate.
 
 - Build with the App Router under `src/app`. Server Components by default; add
   `"use client"` only where interactivity actually requires it.
-- Build every screen with **`@lanzark/nimbus-ui`**. Its README
-  (`node_modules/@lanzark/nimbus-ui/README.md`) is the catalog and the rules for the
-  installed version: read it before writing UI. Write a component of your own only
-  for what it does not have, with its tokens (`bg-card`, `text-muted-foreground`…).
-- The brand lives only in `src/app/theme.ts`: no color literals anywhere else. Style
-  with Tailwind v4 (configured via `@tailwindcss/postcss`); dark mode follows the theme.
+- Build with **shadcn/ui**. Its components are this app's own files, in
+  `src/components/ui`: use them, and add another with `npx shadcn@latest add <name>`
+  (docs: https://ui.shadcn.com/docs/components). `src/app/page.tsx`,
+  `src/components/app-shell.tsx` and `page-header.tsx` are examples to build from.
+- `@lanzark/nimbus-theme` (CSS only) gives those components the Nimbus look as they
+  are. To make one different, pass `className` or edit its file: what you write wins.
+  It adds `tone-success`, `tone-warning`, `tone-danger` and `tone-accent` for a
+  `Badge` or `Alert`, and `page-title` and `eyebrow`. More in
+  `node_modules/@lanzark/nimbus-theme/README.md`.
+- The brand's colors live only in `src/app/globals.css`, as shadcn variables. Anywhere
+  else use its classes (`bg-card`, `text-muted-foreground`…), never a color literal.
+  Style with Tailwind v4 (configured via `@tailwindcss/postcss`); keep dark mode working.
 - Prefer fewer, simpler layouts over clever ones. No broken spacing, no misaligned
   elements, no placeholder copy left behind.
 - `npm run build` must pass before you push — it is the same build Nimbus runs, so a

@@ -1,7 +1,5 @@
-import { NimbusTheme, Toaster, TooltipProvider } from "@lanzark/nimbus-ui";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { theme } from "./theme";
 import "./globals.css";
 
 // The brand's font (next/font needs its name written here). Without one, Inter.
@@ -18,13 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`${font.variable} h-full antialiased`}>
-      <head>
-        <NimbusTheme theme={theme} />
-      </head>
-      <body className="min-h-full">
-        <TooltipProvider>{children}</TooltipProvider>
-        <Toaster />
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
