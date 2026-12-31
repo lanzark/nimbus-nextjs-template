@@ -46,6 +46,8 @@ This is a real product surface, not a scaffold — leave it looking deliberate.
   It adds `tone-success`, `tone-warning`, `tone-danger` and `tone-accent` for a
   `Badge` or `Alert`, and `page-title` and `eyebrow`. More in
   `node_modules/@lanzark/nimbus-theme/README.md`.
+- The company's second color is `bg-brand text-brand-foreground`: the top bar has it, and
+  one more large area may. Never a status or small text.
 - The brand's colors live only in `src/app/globals.css`, as shadcn variables. Anywhere
   else use its classes (`bg-card`, `text-muted-foreground`…), never a color literal.
   Style with Tailwind v4 (configured via `@tailwindcss/postcss`); keep dark mode working.
