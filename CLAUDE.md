@@ -37,7 +37,10 @@ This is a real product surface, not a scaffold — leave it looking deliberate.
 - Build with **shadcn/ui**. Its components are this app's own files, in
   `src/components/ui`: use them, and add another with `npx shadcn@latest add <name>`
   (docs: https://ui.shadcn.com/docs/components). `src/app/page.tsx`,
-  `src/components/app-shell.tsx` and `page-header.tsx` are examples to build from.
+  and `app-shell.tsx`, `page-header.tsx` and `data-table.tsx` in `src/components`, are
+  examples to build from.
+- A list of records is a `DataTable`: where there is no room for a table, as on a phone, each
+  record is a card, so nothing is cut off. Its first column is the card's title.
 - `@lanzark/nimbus-theme` (CSS only) gives those components the Nimbus look as they
   are. To make one different, pass `className` or edit its file: what you write wins.
   It adds `tone-success`, `tone-warning`, `tone-danger` and `tone-accent` for a
