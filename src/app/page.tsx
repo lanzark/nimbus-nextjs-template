@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/app-shell";
+import { type Column, DataTable } from "@/components/data-table";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,31 +12,58 @@ import {
 } from "@/components/ui/card";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 
 // An example of a list and a form, built with the components in src/components/ui. Replace the whole
 // page with the app's first screen.
 const EXAMPLE = [
-  { client: "Cliente A", status: "Pagado", tone: "tone-success", total: 4820 },
   {
+    id: "P-101",
+    client: "Cliente A",
+    due: "12 ene.",
+    status: "Pagado",
+    tone: "tone-success",
+    total: 4820,
+  },
+  {
+    id: "P-102",
     client: "Cliente B",
+    due: "15 ene.",
     status: "Pendiente",
     tone: "tone-warning",
     total: 1250,
   },
-  { client: "Cliente C", status: "Vencido", tone: "tone-danger", total: 730 },
+  {
+    id: "P-103",
+    client: "Cliente C",
+    due: "3 ene.",
+    status: "Vencido",
+    tone: "tone-danger",
+    total: 730,
+  },
 ];
 const money = new Intl.NumberFormat("es-PE", {
   style: "currency",
   currency: "PEN",
 });
+
+const COLUMNS: Column<(typeof EXAMPLE)[number]>[] = [
+  { header: "Cliente", cell: (order) => order.client },
+  { header: "Pedido", cell: (order) => order.id },
+  { header: "Vence", cell: (order) => order.due },
+  {
+    header: "Estado",
+    cell: (order) => (
+      <Badge variant="outline" className={order.tone}>
+        {order.status}
+      </Badge>
+    ),
+  },
+  {
+    header: "Total",
+    numeric: true,
+    cell: (order) => money.format(order.total),
+  },
+];
 
 export default function Home() {
   return (
@@ -53,30 +81,13 @@ export default function Home() {
       />
       <div className="grid items-start gap-6 md:grid-cols-[1fr_320px]">
         <Card className="py-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Cliente</TableHead>
-                <TableHead>Estado</TableHead>
-                <TableHead className="text-right">Total</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {EXAMPLE.map((order) => (
-                <TableRow key={order.client}>
-                  <TableCell className="font-medium">{order.client}</TableCell>
-                  <TableCell>
-                    <Badge variant="outline" className={order.tone}>
-                      {order.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {money.format(order.total)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <DataTable
+            label="Pedidos"
+            columns={COLUMNS}
+            rows={EXAMPLE}
+            rowKey={(order) => order.id}
+            empty="Aún no hay pedidos."
+          />
         </Card>
         <Card>
           <CardHeader>
